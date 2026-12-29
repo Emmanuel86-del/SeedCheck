@@ -1,6 +1,6 @@
 import datetime as dt, os
 os.environ["DB"] = ":memory:"; os.environ.pop("AT_API_KEY", None)
-import app
+import core as app
 c = app.db(); day = dt.date(2027, 3, 1)
 for i, score in enumerate([2, 3, 4]):
     p = f"+25470000000{i}"

@@ -1,19 +1,11 @@
-# SeedCheck (pilot version)
-Needs Python 3.8+. No packages to install.
-
-## Try it now (no accounts, no cost)
-    python test_app.py
-    python app.py chat      # type: hi, yes, then answer; type day10 and press Enter
-
-## Connect real SMS (Africa's Talking)
-1. Create an account and start in the sandbox.
-2. Set AT_USERNAME, AT_API_KEY, SMS_SECRET (long random text), ADMIN_PASSWORD.
-3. Run `python app.py` on a server behind HTTPS.
-4. Set the incoming SMS callback URL to https://YOUR-DOMAIN/sms/YOUR-SECRET
-5. Run `python app.py remind` once a day (cron), with the same variables.
-Dashboard: https://YOUR-DOMAIN/ (user: admin).
-
-## Before real farmers
-- Check Africa's Talking's current docs, sender/shortcode setup and SMS prices.
-- Check Data Protection Act duties, including registration. Back up seedcheck.db securely.
-- Not included: photos, WhatsApp, Kiswahili, automatic warnings to farmers.
+# SeedCheck on Vercel
+1. Upload app.py, core.py, chat.py, test_app.py, requirements.txt, vercel.json to the TOP level of the repo.
+2. In Vercel > Storage, add a Postgres database (Neon) and connect it to this project.
+3. In Settings > Environment Variables add ADMIN_PASSWORD, SMS_SECRET, CRON_SECRET
+   (long random text), then AT_USERNAME and AT_API_KEY for Africa's Talking.
+   Check that DATABASE_URL was added by step 2.
+4. Redeploy. Open the site and log in as admin.
+5. Africa's Talking incoming SMS callback: https://seedcheck-inky.vercel.app/sms/YOUR_SMS_SECRET
+The follow-up job runs daily at about 09:00 Nairobi time.
+Local test: python test_app.py  |  python chat.py
+Without AT_API_KEY, replies are only printed in the logs, not sent.
